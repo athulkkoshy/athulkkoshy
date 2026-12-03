@@ -8,7 +8,7 @@
 
 [![Portfolio](https://img.shields.io/badge/PORTFOLIO-B90000?style=for-the-badge&logo=google-chrome&logoColor=white)](https://athulkoshy.netlify.app/)
 [![LinkedIn](https://img.shields.io/badge/LINKEDIN-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/athul-k-koshy-340bb8325/)
-[![GitHub](https://img.shields.io/badge/GITHUB-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/athul-hue)
+[![GitHub](https://img.shields.io/badge/GITHUB-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/athulkkoshy)
 
 </div>
 
@@ -27,7 +27,7 @@ BCA student specializing in Artificial Intelligence and Machine Learning at Alli
 
 [![Portfolio](https://img.shields.io/badge/Portfolio-Visit-red?style=for-the-badge&logo=google-chrome&logoColor=white)](https://athulkoshy.netlify.app/)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-blue?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/athul-k-koshy-340bb8325/)
-[![GitHub](https://img.shields.io/badge/GitHub-Follow-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/athul-hue)
+[![GitHub](https://img.shields.io/badge/GitHub-Follow-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/athulkkoshy)
 
 ## Tech Stack
 
