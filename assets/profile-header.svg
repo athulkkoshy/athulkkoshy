@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="190" viewBox="0 0 1200 190">
+  <rect width="1200" height="190" fill="#980909"/>
+  <path d="M0 145 C240 170 420 130 620 145 C850 165 1020 125 1200 145 L1200 190 L0 190 Z" fill="#690808" opacity=".82"/>
+  <path d="M0 158 C260 176 420 145 650 158 C875 170 1050 145 1200 158 L1200 190 L0 190 Z" fill="#17191f" opacity=".42"/>
+  <text x="600" y="116" text-anchor="middle" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-size="58" font-weight="700" letter-spacing="1">ATHUL K KOSHY</text>
+</svg>
