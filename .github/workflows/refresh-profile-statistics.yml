@@ -1,0 +1,239 @@
+name: Refresh profile statistics
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 3 * * *"
+  push:
+    branches:
+      - main
+    paths:
+      - README.md
+      - .github/workflows/refresh-profile-statistics.yml
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Generate GitHub profile cards
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const owner = context.repo.owner;
+            const repo = context.repo.repo;
+            const now = new Date();
+            const from = new Date(now.getTime() - 365 * 24 * 60 * 60 * 1000);
+
+            const query = `
+              query($login: String!, $from: DateTime!, $to: DateTime!) {
+                user(login: $login) {
+                  contributionsCollection(from: $from, to: $to) {
+                    totalCommitContributions
+                    totalPullRequestContributions
+                    totalIssueContributions
+                    totalRepositoryContributions
+                    contributionCalendar {
+                      totalContributions
+                      weeks {
+                        contributionDays {
+                          date
+                          contributionCount
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            `;
+
+            const result = await github.graphql(query, {
+              login: owner,
+              from: from.toISOString(),
+              to: now.toISOString()
+            });
+
+            if (!result.user) throw new Error(`Could not find GitHub user: ${owner}`);
+
+            const activity = result.user.contributionsCollection;
+            const days = activity.contributionCalendar.weeks.flatMap(w => w.contributionDays);
+            const repos = await github.paginate(github.rest.repos.listForUser, {
+              username: owner,
+              type: "owner",
+              per_page: 100
+            });
+            const publicRepos = repos.filter(r => !r.private && !r.fork && !r.archived);
+
+            let totalStars = 0;
+            const languageTotals = {};
+            for (const r of publicRepos) {
+              totalStars += r.stargazers_count || 0;
+              const response = await github.rest.repos.listLanguages({ owner, repo: r.name });
+              for (const [language, bytes] of Object.entries(response.data)) {
+                languageTotals[language] = (languageTotals[language] || 0) + bytes;
+              }
+            }
+
+            const esc = value => String(value).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
+            const bg = "#0d1117";
+            const border = "#30363d";
+            const red = "#ff4b4b";
+            const pale = "#c9d1d9";
+            const muted = "#8b949e";
+
+            const statItems = [
+              ["Commits (12 months)", activity.totalCommitContributions],
+              ["Pull requests", activity.totalPullRequestContributions],
+              ["Issues", activity.totalIssueContributions],
+              ["Repositories contributed to", activity.totalRepositoryContributions],
+              ["Total contributions", activity.contributionCalendar.totalContributions],
+              ["Public repositories", publicRepos.length]
+            ];
+
+            const statsRows = statItems.map((item, i) => {
+              const col = i % 2;
+              const row = Math.floor(i / 2);
+              const x = col === 0 ? 26 : 264;
+              const y = 91 + row * 48;
+              return `
+                <circle cx="${x + 6}" cy="${y - 5}" r="5" fill="${red}"/>
+                <text x="${x + 20}" y="${y}" fill="${pale}" font-family="Arial, sans-serif" font-size="13">${esc(item[0])}</text>
+                <text x="${x + 208}" y="${y}" text-anchor="end" fill="#ffffff" font-family="Arial, sans-serif" font-size="17" font-weight="700">${Number(item[1]).toLocaleString("en-US")}</text>
+              `;
+            }).join("");
+
+            const statsSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="500" height="250" viewBox="0 0 500 250">
+              <rect x="1" y="1" width="498" height="248" rx="10" fill="${bg}" stroke="${border}"/>
+              <text x="25" y="34" fill="${red}" font-family="Arial, sans-serif" font-size="19" font-weight="700">${esc(owner)}'s GitHub Stats</text>
+              <text x="25" y="58" fill="${muted}" font-family="Arial, sans-serif" font-size="11">ACTIVITY OVER THE LAST 12 MONTHS</text>
+              ${statsRows}
+            </svg>`;
+
+            const languages = Object.entries(languageTotals).sort((a, b) => b[1] - a[1]).slice(0, 6);
+            const languageSum = languages.reduce((sum, [, bytes]) => sum + bytes, 0) || 1;
+            const palette = ["#ff4b4b", "#e16b52", "#d99b48", "#c9a43b", "#8f7bd8", "#4b9bd8"];
+            let barX = 25;
+            const barY = 66;
+            const barWidth = 450;
+            const barParts = languages.map(([name, bytes], i) => {
+              const width = barWidth * bytes / languageSum;
+              const part = `<rect x="${barX.toFixed(1)}" y="${barY}" width="${Math.max(width, 1).toFixed(1)}" height="12" fill="${palette[i % palette.length]}"/>`;
+              barX += width;
+              return part;
+            }).join("");
+
+            const languageRows = languages.map(([name, bytes], i) => {
+              const y = 105 + i * 24;
+              const pct = (bytes / languageSum * 100).toFixed(1);
+              return `
+                <circle cx="31" cy="${y - 4}" r="5" fill="${palette[i % palette.length]}"/>
+                <text x="45" y="${y}" fill="${pale}" font-family="Arial, sans-serif" font-size="13">${esc(name)}</text>
+                <rect x="180" y="${y - 11}" width="250" height="9" rx="4" fill="#21262d"/>
+                <rect x="180" y="${y - 11}" width="${(250 * bytes / languageSum).toFixed(1)}" height="9" rx="4" fill="${palette[i % palette.length]}"/>
+                <text x="472" y="${y}" text-anchor="end" fill="${muted}" font-family="Arial, sans-serif" font-size="12">${pct}%</text>
+              `;
+            }).join("");
+
+            const languageContent = languages.length ? `<rect x="25" y="66" width="450" height="12" rx="6" fill="#21262d"/>${barParts}${languageRows}` : `<text x="25" y="105" fill="${muted}" font-family="Arial, sans-serif" font-size="13">No public language data found yet.</text>`;
+            const languagesSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="500" height="250" viewBox="0 0 500 250">
+              <rect x="1" y="1" width="498" height="248" rx="10" fill="${bg}" stroke="${border}"/>
+              <text x="25" y="34" fill="${red}" font-family="Arial, sans-serif" font-size="19" font-weight="700">Most Used Languages</text>
+              <text x="25" y="52" fill="${muted}" font-family="Arial, sans-serif" font-size="10">BASED ON PUBLIC REPOSITORY CODE</text>
+              ${languageContent}
+            </svg>`;
+
+            const orderedDays = [...days].sort((a, b) => a.date.localeCompare(b.date));
+            let longest = 0;
+            let run = 0;
+            for (const d of orderedDays) {
+              run = d.contributionCount > 0 ? run + 1 : 0;
+              longest = Math.max(longest, run);
+            }
+            const todayKey = new Date().toISOString().slice(0, 10);
+            let current = 0;
+            let index = orderedDays.length - 1;
+            if (orderedDays[index]?.date === todayKey && orderedDays[index].contributionCount === 0) index--;
+            while (index >= 0 && orderedDays[index].contributionCount > 0) {
+              current++;
+              index--;
+            }
+
+            const streakMetrics = [
+              ["TOTAL CONTRIBUTIONS", activity.contributionCalendar.totalContributions],
+              ["CURRENT STREAK", current],
+              ["LONGEST STREAK", longest]
+            ];
+            const streakSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="190" viewBox="0 0 900 190">
+              <rect x="1" y="1" width="898" height="188" rx="12" fill="#111111" stroke="${border}"/>
+              <line x1="300" y1="28" x2="300" y2="162" stroke="${muted}" stroke-width="1"/>
+              <line x1="600" y1="28" x2="600" y2="162" stroke="${muted}" stroke-width="1"/>
+              ${streakMetrics.map((m, i) => {
+                const x = 150 + i * 300;
+                const value = i === 1 ? `<circle cx="${x}" cy="74" r="37" fill="none" stroke="${red}" stroke-width="5"/><text x="${x}" y="83" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-size="26" font-weight="700">${m[1]}</text>` : `<text x="${x}" y="82" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-size="34" font-weight="700">${Number(m[1]).toLocaleString("en-US")}</text>`;
+                return `${value}<text x="${x}" y="132" text-anchor="middle" fill="${i === 1 ? red : pale}" font-family="Arial, sans-serif" font-size="14" font-weight="700">${m[0]}</text>`;
+              }).join("")}
+            </svg>`;
+
+            const weeks = activity.contributionCalendar.weeks;
+            const cell = 11;
+            const gap = 4;
+            const x0 = 27;
+            const y0 = 42;
+            const heatCells = [];
+            const monthLabels = [];
+            weeks.forEach((week, wi) => {
+              week.contributionDays.forEach(day => {
+                const date = new Date(day.date + "T00:00:00Z");
+                const dow = date.getUTCDay();
+                const level = day.contributionCount === 0 ? 0 : day.contributionCount < 3 ? 1 : day.contributionCount < 6 ? 2 : day.contributionCount < 10 ? 3 : 4;
+                const colors = ["#161b22", "#5b1717", "#8a1c1c", "#c52d2d", "#ff4b4b"];
+                const x = x0 + wi * (cell + gap);
+                const y = y0 + dow * (cell + gap);
+                heatCells.push(`<rect x="${x}" y="${y}" width="${cell}" height="${cell}" rx="2" fill="${colors[level]}"><title>${day.date}: ${day.contributionCount} contributions</title></rect>`);
+                if (date.getUTCDate() <= 7 && wi > 0) {
+                  const month = date.toLocaleString("en-US", { month: "short", timeZone: "UTC" });
+                  if (!monthLabels.some(m => m.month === month && m.x === x)) monthLabels.push({ month, x });
+                }
+              });
+            });
+            const monthText = monthLabels.map(m => `<text x="${m.x}" y="25" fill="${muted}" font-family="Arial, sans-serif" font-size="11">${m.month}</text>`).join("");
+            const heatWidth = x0 + weeks.length * (cell + gap) + 20;
+            const heatSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="${heatWidth}" height="150" viewBox="0 0 ${heatWidth} 150">
+              <rect x="1" y="1" width="${heatWidth - 2}" height="148" rx="9" fill="${bg}" stroke="${border}"/>
+              <text x="25" y="21" fill="${pale}" font-family="Arial, sans-serif" font-size="12" font-weight="700">Contribution activity — last 12 months</text>
+              ${monthText}
+              ${heatCells.join("")}
+              <text x="25" y="139" fill="${muted}" font-family="Arial, sans-serif" font-size="10">Less</text>
+              ${[0,1,2,3,4].map((level, i) => `<rect x="${54 + i * 17}" y="130" width="11" height="9" rx="2" fill="${["#161b22","#5b1717","#8a1c1c","#c52d2d","#ff4b4b"][level]}"/>`).join("")}
+              <text x="153" y="139" fill="${muted}" font-family="Arial, sans-serif" font-size="10">More</text>
+            </svg>`;
+
+            const assets = {
+              "assets/github-stats.svg": statsSvg,
+              "assets/top-languages.svg": languagesSvg,
+              "assets/contribution-streak.svg": streakSvg,
+              "assets/contribution-calendar.svg": heatSvg
+            };
+
+            for (const [path, svg] of Object.entries(assets)) {
+              let sha;
+              try {
+                const existing = await github.rest.repos.getContent({ owner, repo, path, ref: "main" });
+                if (!Array.isArray(existing.data)) sha = existing.data.sha;
+              } catch (error) {
+                if (error.status !== 404) throw error;
+              }
+              await github.rest.repos.createOrUpdateFileContents({
+                owner,
+                repo,
+                path,
+                branch: "main",
+                message: `Update ${path.split("/").pop()}`,
+                content: Buffer.from(svg).toString("base64"),
+                ...(sha ? { sha } : {})
+              });
+            }
+
+            core.info(`Updated profile metrics for ${owner}: ${publicRepos.length} public repositories, ${activity.contributionCalendar.totalContributions} contributions in the last 12 months.`);
