@@ -6,7 +6,7 @@
 
 ### BCA (AI & ML) Student | Data Analytics | Full Stack Developer
 
-[![Portfolio](https://img.shields.io/badge/PORTFOLIO-B90000?style=for-the-badge&logo=google-chrome&logoColor=white)](https://athulkoshy1.netlify.app/)
+[![Portfolio](https://img.shields.io/badge/PORTFOLIO-B90000?style=for-the-badge&logo=google-chrome&logoColor=white)](https://athulkkoshy1.netlify.app/)
 [![LinkedIn](https://img.shields.io/badge/LINKEDIN-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/athul-k-koshy-340bb8325/)
 [![Email](https://img.shields.io/badge/EMAIL-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:athulkkoshy1@gmail.com)
 [![GitHub](https://img.shields.io/badge/GITHUB-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/athulkkoshy)
@@ -27,7 +27,7 @@ I’m a BCA student specializing in Artificial Intelligence and Machine Learning
 ## Connect
 
 <p>
-<a href="https://athulkoshy1.netlify.app/"><img src="https://img.shields.io/badge/Portfolio-Visit-red?style=for-the-badge&logo=google-chrome&logoColor=white" alt="Portfolio"/></a>
+<a href="https://athulkkoshy1.netlify.app/"><img src="https://img.shields.io/badge/Portfolio-Visit-red?style=for-the-badge&logo=google-chrome&logoColor=white" alt="Portfolio"/></a>
 <a href="https://www.linkedin.com/in/athul-k-koshy-340bb8325/"><img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/></a>
 <a href="mailto:athulkkoshy1@gmail.com"><img src="https://img.shields.io/badge/Email-Contact-D14836?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"/></a>
 <a href="https://github.com/athulkkoshy"><img src="https://img.shields.io/badge/GitHub-Follow-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"/></a>
