@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="250" viewBox="0 0 500 250">
+  <rect x="1" y="1" width="498" height="248" rx="10" fill="#0d1117" stroke="#30363d"/>
+  <text x="25" y="34" fill="#ff4b4b" font-family="Arial, sans-serif" font-size="19" font-weight="700">athulkkoshy's GitHub Stats</text>
+  <text x="25" y="58" fill="#8b949e" font-family="Arial, sans-serif" font-size="11">ACTIVITY OVER THE LAST 12 MONTHS</text>
+  
+    <circle cx="32" cy="86" r="5" fill="#ff4b4b"/>
+    <text x="46" y="91" fill="#c9d1d9" font-family="Arial, sans-serif" font-size="13">Commits (12 months)</text>
+    <text x="234" y="91" text-anchor="end" fill="#ffffff" font-family="Arial, sans-serif" font-size="17" font-weight="700">71</text>
+  
+    <circle cx="270" cy="86" r="5" fill="#ff4b4b"/>
+    <text x="284" y="91" fill="#c9d1d9" font-family="Arial, sans-serif" font-size="13">Pull requests</text>
+    <text x="472" y="91" text-anchor="end" fill="#ffffff" font-family="Arial, sans-serif" font-size="17" font-weight="700">0</text>
+  
+    <circle cx="32" cy="134" r="5" fill="#ff4b4b"/>
+    <text x="46" y="139" fill="#c9d1d9" font-family="Arial, sans-serif" font-size="13">Issues</text>
+    <text x="234" y="139" text-anchor="end" fill="#ffffff" font-family="Arial, sans-serif" font-size="17" font-weight="700">0</text>
+  
+    <circle cx="270" cy="134" r="5" fill="#ff4b4b"/>
+    <text x="284" y="139" fill="#c9d1d9" font-family="Arial, sans-serif" font-size="13">Repositories contributed to</text>
+    <text x="472" y="139" text-anchor="end" fill="#ffffff" font-family="Arial, sans-serif" font-size="17" font-weight="700">13</text>
+  
+    <circle cx="32" cy="182" r="5" fill="#ff4b4b"/>
+    <text x="46" y="187" fill="#c9d1d9" font-family="Arial, sans-serif" font-size="13">Total contributions</text>
+    <text x="234" y="187" text-anchor="end" fill="#ffffff" font-family="Arial, sans-serif" font-size="17" font-weight="700">84</text>
+  
+    <circle cx="270" cy="182" r="5" fill="#ff4b4b"/>
+    <text x="284" y="187" fill="#c9d1d9" font-family="Arial, sans-serif" font-size="13">Public repositories</text>
+    <text x="472" y="187" text-anchor="end" fill="#ffffff" font-family="Arial, sans-serif" font-size="17" font-weight="700">29</text>
+  
+</svg>
