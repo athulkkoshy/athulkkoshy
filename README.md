@@ -186,16 +186,28 @@ Explore my GitHub repositories for assignments, experiments, and additional deve
 
 <div align="center">
 
-<img height="170" src="https://github-readme-stats.vercel.app/api?username=athulkkoshy&show_icons=true&theme=github_dark&hide_border=true&rank_icon=github&include_all_commits=true" alt="Athul's GitHub stats" />
-<img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=athulkkoshy&layout=compact&theme=github_dark&hide_border=true&langs_count=8" alt="Most used languages" />
+<table>
+<tr>
+<td width="50%" valign="top">
+
+<img width="100%" src="https://github-readme-stats.vercel.app/api?username=athulkkoshy&show_icons=true&hide=stars&hide_rank=true&include_all_commits=true&theme=github_dark&title_color=FF4B4B&icon_color=FF4B4B&text_color=C9D1D9&bg_color=0D1117&hide_border=true" alt="Athul K Koshy's GitHub statistics" />
+
+</td>
+<td width="50%" valign="top">
+
+<img width="100%" src="https://github-readme-stats.vercel.app/api/top-langs/?username=athulkkoshy&layout=default&langs_count=6&theme=github_dark&title_color=FF4B4B&text_color=C9D1D9&bg_color=0D1117&hide_border=true" alt="Most used programming languages" />
+
+</td>
+</tr>
+</table>
 
 <br/>
 
-<img width="90%" src="https://streak-stats.demolab.com?user=athulkkoshy&theme=dark&hide_border=true&ring=FF4B4B&fire=FF4B4B&currStreakLabel=FF4B4B" alt="GitHub contribution streak" />
+<img width="82%" src="https://streak-stats.demolab.com?user=athulkkoshy&theme=dark&hide_border=true&background=0D1117&ring=FF4B4B&fire=FF4B4B&currStreakLabel=FF4B4B&sideNums=FFFFFF&currStreakNum=FFFFFF&sideLabels=C9D1D9&dates=8B949E" alt="Total contributions, current streak, and longest streak" />
 
-<br/>
+<br/><br/>
 
-<img width="95%" src="https://github-readme-activity-graph.vercel.app/graph?username=athulkkoshy&bg_color=0d1117&color=ff5555&line=ff3333&point=ffffff&area=true&hide_border=true" alt="GitHub contribution activity graph" />
+<img width="100%" src="https://contribkit.app/user/athulkkoshy.svg" alt="GitHub contribution calendar heatmap" />
 
 </div>
 
