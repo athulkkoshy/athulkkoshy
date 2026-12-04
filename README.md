@@ -19,10 +19,10 @@
 
 I’m a BCA student specializing in Artificial Intelligence and Machine Learning at Alliance University, Bengaluru. I enjoy building practical applications, exploring AI/ML, and using data to understand real-world problems. My interests include full-stack development, data analytics, machine learning, and Generative AI.
 
-- 🔭 Building projects across AI, web development, and data analytics
-- 🌱 Learning more about Machine Learning, Generative AI, and intelligent applications
-- 💡 Interested in turning ideas into useful, real-world solutions
-- 📍 Bengaluru, India
+- Building projects across AI, web development, and data analytics
+- Learning more about Machine Learning, Generative AI, and intelligent applications
+- Interested in turning ideas into useful, real-world solutions
+- Bengaluru, India
 
 ## Connect
 
