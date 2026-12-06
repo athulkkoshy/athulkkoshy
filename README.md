@@ -94,7 +94,7 @@ A traffic incident reporting prototype with admin verification, map markers, and
 
 **Stack:** Python, Flask, MySQL, React
 
-[**Live Demo**](https://smart-traffic-senp.vercel.app/) · [**Source Code**](https://github.com/athulkkoshy/Smart-Crash-Traffic-Management-System)
+[**Live Demo**](https://smart-traffic-senp.vercel.app/) · [**Source Code**](https://github.com/athulkkoshy/smart-traffic-system)
 
 </td>
 </tr>
