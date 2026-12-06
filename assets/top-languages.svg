@@ -2,11 +2,11 @@
   <rect x="1" y="1" width="498" height="248" rx="10" fill="#0d1117" stroke="#30363d"/>
   <text x="25" y="34" fill="#ff4b4b" font-family="Arial, sans-serif" font-size="19" font-weight="700">Most Used Languages</text>
   <text x="25" y="52" fill="#8b949e" font-family="Arial, sans-serif" font-size="10">BASED ON PUBLIC REPOSITORY CODE</text>
-  <rect x="25" y="66" width="450" height="12" rx="6" fill="#21262d"/><rect x="25.0" y="66" width="432.1" height="12" fill="#ff4b4b"/><rect x="457.1" y="66" width="7.5" height="12" fill="#e16b52"/><rect x="464.6" y="66" width="4.2" height="12" fill="#d99b48"/><rect x="468.8" y="66" width="3.1" height="12" fill="#c9a43b"/><rect x="471.8" y="66" width="1.6" height="12" fill="#8f7bd8"/><rect x="473.4" y="66" width="1.6" height="12" fill="#4b9bd8"/>
+  <rect x="25" y="66" width="450" height="12" rx="6" fill="#21262d"/><rect x="25.0" y="66" width="432.1" height="12" fill="#ff4b4b"/><rect x="457.1" y="66" width="7.5" height="12" fill="#e16b52"/><rect x="464.6" y="66" width="4.2" height="12" fill="#d99b48"/><rect x="468.8" y="66" width="3.1" height="12" fill="#c9a43b"/><rect x="471.9" y="66" width="1.6" height="12" fill="#8f7bd8"/><rect x="473.4" y="66" width="1.6" height="12" fill="#4b9bd8"/>
     <circle cx="31" cy="101" r="5" fill="#ff4b4b"/>
     <text x="45" y="105" fill="#c9d1d9" font-family="Arial, sans-serif" font-size="13">Jupyter Notebook</text>
     <rect x="180" y="94" width="250" height="9" rx="4" fill="#21262d"/>
-    <rect x="180" y="94" width="240.0" height="9" rx="4" fill="#ff4b4b"/>
+    <rect x="180" y="94" width="240.1" height="9" rx="4" fill="#ff4b4b"/>
     <text x="472" y="105" text-anchor="end" fill="#8b949e" font-family="Arial, sans-serif" font-size="12">96.0%</text>
   
     <circle cx="31" cy="125" r="5" fill="#e16b52"/>
@@ -28,13 +28,13 @@
     <text x="472" y="177" text-anchor="end" fill="#8b949e" font-family="Arial, sans-serif" font-size="12">0.7%</text>
   
     <circle cx="31" cy="197" r="5" fill="#8f7bd8"/>
-    <text x="45" y="201" fill="#c9d1d9" font-family="Arial, sans-serif" font-size="13">Python</text>
+    <text x="45" y="201" fill="#c9d1d9" font-family="Arial, sans-serif" font-size="13">SCSS</text>
     <rect x="180" y="190" width="250" height="9" rx="4" fill="#21262d"/>
     <rect x="180" y="190" width="0.9" height="9" rx="4" fill="#8f7bd8"/>
-    <text x="472" y="201" text-anchor="end" fill="#8b949e" font-family="Arial, sans-serif" font-size="12">0.4%</text>
+    <text x="472" y="201" text-anchor="end" fill="#8b949e" font-family="Arial, sans-serif" font-size="12">0.3%</text>
   
     <circle cx="31" cy="221" r="5" fill="#4b9bd8"/>
-    <text x="45" y="225" fill="#c9d1d9" font-family="Arial, sans-serif" font-size="13">SCSS</text>
+    <text x="45" y="225" fill="#c9d1d9" font-family="Arial, sans-serif" font-size="13">Python</text>
     <rect x="180" y="214" width="250" height="9" rx="4" fill="#21262d"/>
     <rect x="180" y="214" width="0.9" height="9" rx="4" fill="#4b9bd8"/>
     <text x="472" y="225" text-anchor="end" fill="#8b949e" font-family="Arial, sans-serif" font-size="12">0.3%</text>
